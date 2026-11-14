@@ -48,6 +48,7 @@ class addWatchList : AppCompatActivity() {
         val etStudentSection = dialogView.findViewById<EditText>(R.id.etStudentSection)
 
         val dialog = AlertDialog.Builder(this)
+            .setView(dialogView)
             .setPositiveButton("Add", null)
             .setNegativeButton("Cancel", null)
             .create()
@@ -68,5 +69,6 @@ class addWatchList : AppCompatActivity() {
         }
 
         dialog.show()
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
     }
 }
