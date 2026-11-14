@@ -47,6 +47,11 @@ class addWatchList : AppCompatActivity() {
         val etStudentName = dialogView.findViewById<EditText>(R.id.etStudentName)
         val etStudentSection = dialogView.findViewById<EditText>(R.id.etStudentSection)
 
+        val dialog = AlertDialog.Builder(this)
+            .setPositiveButton("Add", null)
+            .setNegativeButton("Cancel", null)
+            .create()
+
         dialog.setOnShowListener {
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
                 val name = etStudentName.text.toString().trim()
