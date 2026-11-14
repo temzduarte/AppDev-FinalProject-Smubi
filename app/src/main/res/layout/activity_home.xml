@@ -7,17 +7,32 @@
     android:background="#EEEBDD">
 
     <ImageView
-        android:layout_width="358dp"
-        android:layout_height="179dp"
+        android:layout_width="279dp"
+        android:layout_height="142dp"
         android:layout_gravity="center"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="-45dp"
         android:src="@drawable/app_sublogo" />
 
     <TextView
         android:id="@+id/tvWelcome"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Welcome!"
+        android:text="Watched"
+        android:textSize="24sp" />
+
+
+    <TextView
+        android:id="@+id/tvWelcome"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="To watch"
+        android:textSize="24sp" />
+
+    <TextView
+        android:id="@+id/tvWelcome"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Top Favorites"
         android:textSize="24sp" />
 
     <Button
