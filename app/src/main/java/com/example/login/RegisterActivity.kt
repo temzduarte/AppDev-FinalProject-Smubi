@@ -1,0 +1,66 @@
+package com.example.login
+
+import android.content.Intent
+import android.os.Bundle
+import android.widget.Button
+import android.widget.EditText
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.UserProfileChangeRequest
+
+class Register : AppCompatActivity() {
+    private lateinit var auth: FirebaseAuth
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_register)
+
+        auth = FirebaseAuth.getInstance()
+
+        val emailEdit = findViewById<EditText>(R.id.etRegisterEmail)
+        val displayNameEdit = findViewById<EditText>(R.id.etDisplayName)
+        val passwordEdit = findViewById<EditText>(R.id.etRegisterPassword)
+        val confirmEdit = findViewById<EditText>(R.id.etConfirmPassword)
+
+        findViewById<Button>(R.id.btnRegister).setOnClickListener {
+            val email = emailEdit.text.toString().trim()
+            val name = displayNameEdit.text.toString().trim()
+            val pass = passwordEdit.text.toString()
+            val check = confirmEdit.text.toString()
+
+            when {
+                email.isEmpty() || name.isEmpty() || pass.isEmpty() || check.isEmpty() ->
+                    Toast.makeText(this, "Fill in all fields", Toast.LENGTH_SHORT).show()
+                pass != check ->
+                    confirmEdit.error = "Passwords do not match"
+                pass.length < 8 ->
+                    passwordEdit.error = "Use at least 8 characters"
+                else -> {
+                    auth.createUserWithEmailAndPassword(email, pass)
+                        .addOnCompleteListener(this) { task ->
+                            if (task.isSuccessful) {
+                                val user = auth.currentUser
+                                val profileUpdates = UserProfileChangeRequest.Builder()
+                                    .setDisplayName(name)
+                                    .build()
+                                user?.updateProfile(profileUpdates)?.addOnCompleteListener { profileTask ->
+                                    if (profileTask.isSuccessful) {
+                                        Toast.makeText(this, "Registered successfully!", Toast.LENGTH_SHORT).show()
+                                        val intent = Intent(this, LoginActivity::class.java)
+                                        intent.putExtra("DISPLAY_NAME", name)
+                                        startActivity(intent)
+                                        finish()
+                                    } else {
+                                        Toast.makeText(this, "Failed to set display name", Toast.LENGTH_SHORT).show()
+                                    }
+                                }
+                            } else {
+                                Toast.makeText(this, "Registration failed: ${task.exception?.message}", Toast.LENGTH_LONG).show()
+                            }
+                        }
+                }
+            }
+        }
+    }
+}

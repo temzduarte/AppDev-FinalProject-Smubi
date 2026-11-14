@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity"
+    android:orientation="vertical"
+    android:background="#EEEBDD">
+
+    <ImageView
+        android:layout_width="350dp"
+        android:layout_height="300dp"
+        android:src="@drawable/app_logo"
+        android:layout_gravity="center"
+        android:layout_marginTop="30dp"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAlignment="center"
+        android:textSize="18sp"
+        android:textStyle="bold |italic"
+        android:text="Snoopy's favorite movie app!"
+        android:layout_marginTop="-82dp"
+        android:textColor="@color/black"/>
+
+    <Button
+        android:id="@+id/btnSignUp"
+        android:layout_width="260dp"
+        android:layout_height="wrap_content"
+        android:text="Sign up"
+        android:layout_marginTop="320dp"
+        android:layout_gravity="center_horizontal"
+        android:backgroundTint="#C30F0F"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp" />
+
+    <Button
+        android:id="@+id/btnLogIn"
+        android:layout_width="260dp"
+        android:layout_height="wrap_content"
+        android:text="Log in"
+        android:layout_marginTop="10dp"
+        android:layout_gravity="center_horizontal"
+        android:backgroundTint="#2E112D"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp" />
+
+</LinearLayout>
+
