@@ -21,9 +21,9 @@ class HomeActivity : AppCompatActivity() {
             else -> "User"
         }
 
-        findViewById<TextView>(R.id.tvWelcome).text = "Welcome, $name!"
+//        findViewById<TextView>(R.id.tvWelcome).text = "Welcome, $name!"
 
-        findViewById<Button>(R.id.btnOpenWatchList).setOnClickListener {
+        findViewById<Button>(R.id.btnAddWatched).setOnClickListener {
             startActivity(Intent(this, addWatchList::class.java))
         }
     }
