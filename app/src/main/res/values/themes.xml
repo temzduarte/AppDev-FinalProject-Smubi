@@ -6,9 +6,4 @@
     </style>
 
     <style name="Theme.Login" parent="Base.Theme.Login" />
-
-    <style name="RoundedImage">
-        <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">12dp</item>
-    </style>
 </resources>
