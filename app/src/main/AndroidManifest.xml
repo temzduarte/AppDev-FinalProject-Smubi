@@ -42,6 +42,10 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".NavigationBarActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".addWatchList"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

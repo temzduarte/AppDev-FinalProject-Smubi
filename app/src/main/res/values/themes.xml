@@ -6,4 +6,10 @@
     </style>
 
     <style name="Theme.Login" parent="Base.Theme.Login" />
+
+    <style name="SearchViewTheme" parent="ThemeOverlay.AppCompat.Light" />
+
+    <style name="RoundedImage">
+        <item name="cornerSize">12dp</item>
+    </style>
 </resources>

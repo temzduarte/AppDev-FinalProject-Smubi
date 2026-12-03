@@ -1,112 +1,93 @@
-
-
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    tools:context=".Register"
     android:orientation="vertical"
-    android:gravity="center_horizontal"
-    android:background="#EEEBDD"
-    android:padding="15dp">
-
+    android:background="#EEEBDD">
 
     <ImageView
-        android:id="@+id/mainLogo"
-        android:layout_width="345dp"
-        android:layout_height="240dp"
-        android:layout_marginTop="50dp"
-        android:layout_marginBottom="20dp"
-        android:adjustViewBounds="true"
-        android:contentDescription=""
-        android:scaleType="fitCenter"
-        android:src="@drawable/app_logo" />
-
+        android:layout_width="350dp"
+        android:layout_height="300dp"
+        android:src="@drawable/app_logo"
+        android:layout_gravity="center"
+        android:layout_marginTop="30dp"/>
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="-75dp"
-        android:text="Snoopy's favorite movie app!"
         android:textAlignment="center"
-        android:textColor="@color/black"
         android:textSize="18sp"
-        android:textStyle="bold|italic" />
+        android:textStyle="bold |italic"
+        android:text="Snoopy's favorite movie app!"
+        android:layout_marginTop="-82dp"
+        android:textColor="@color/black"/>
 
     <TextView
-        android:id="@+id/loginHeader"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:text="Sign Up"
-        android:textColor="#282323"
-        android:textSize="30sp" />
-
-
-    <EditText
-        android:id="@+id/displayName"
-        android:layout_width="290dp"
-        android:layout_height="40dp"
-        android:layout_marginTop="36dp"
-        android:background="@drawable/input_rounded"
-        android:hint="Display Name"
-        android:inputType="textPersonName"
-        android:paddingStart="20dp"
-        android:paddingEnd="20dp"
-        android:textColorHint="#9E8B83"
-        android:textSize="16sp" />
-
-
-    <EditText
-        android:id="@+id/email"
-        android:layout_width="290dp"
-        android:layout_height="40dp"
-        android:layout_marginTop="12dp"
-        android:autofillHints="emailAddress"
-        android:background="@drawable/input_rounded"
-        android:hint="Email"
-        android:inputType="textEmailAddress"
-        android:paddingStart="20dp"
-        android:paddingEnd="20dp"
+        android:text="Sign up"
         android:textColor="@color/black"
-        android:textColorHint="#9E8B83"
-        android:textSize="16sp" />
-
+        android:textStyle="bold"
+        android:textAlignment="center"
+        android:textSize="32sp"
+        android:layout_marginTop="70dp"/>
 
     <EditText
-        android:id="@+id/etPassword"
+        android:id="@+id/etRegisterEmail"
         android:layout_width="290dp"
         android:layout_height="40dp"
-        android:layout_marginTop="12dp"
-        android:autofillHints="newPassword"
+        android:layout_gravity="center_horizontal"
+        android:hint="Email"
+        android:layout_marginTop="40dp"
         android:background="@drawable/input_rounded"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:textSize="16sp"/>
+
+    <EditText
+        android:id="@+id/etDisplayName"
+        android:layout_width="290dp"
+        android:layout_height="40dp"
+        android:layout_gravity="center_horizontal"
+        android:hint="Display Name"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/input_rounded"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:textSize="16sp"/>
+
+    <EditText
+        android:id="@+id/etRegisterPassword"
+        android:layout_width="290dp"
+        android:layout_height="40dp"
+        android:layout_gravity="center_horizontal"
         android:hint="Password"
         android:inputType="textPassword"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/input_rounded"
         android:paddingStart="20dp"
         android:paddingEnd="20dp"
-        android:textColor="@color/black"
-        android:textColorHint="#9E8B83"
-        android:textSize="16sp" />
-
+        android:textSize="16sp"/>
 
     <EditText
         android:id="@+id/etConfirmPassword"
         android:layout_width="290dp"
         android:layout_height="40dp"
-        android:layout_marginTop="12dp"
-        android:autofillHints="newPassword"
-        android:background="@drawable/input_rounded"
+        android:layout_gravity="center_horizontal"
         android:hint="Confirm Password"
         android:inputType="textPassword"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/input_rounded"
         android:paddingStart="20dp"
         android:paddingEnd="20dp"
-        android:textColor="@color/black"
-        android:textColorHint="#9E8B83"
-        android:textSize="16sp" />
-
+        android:textSize="16sp"/>
 
     <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/btnLogin"
+        android:id="@+id/btnRegister"
         android:layout_width="212dp"
         android:layout_height="43dp"
         android:layout_marginTop="40dp"
@@ -114,39 +95,33 @@
         android:text="Register"
         android:textAllCaps="false"
         android:textColor="@color/white"
-        android:textSize="18sp" />
-
+        android:textSize="18sp"
+        android:layout_gravity="center"/>
 
     <LinearLayout
-        android:id="@+id/botContainerSignup"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
         android:orientation="horizontal"
-        android:gravity="center">
-
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="10dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Already have an account?"
-            android:textColor="#000000"
-            android:textSize="13sp" />
-
+            android:text="Already have an account? "
+            android:textColor="@color/black"
+            android:textSize="14sp"/>
 
         <TextView
-            android:id="@+id/tvLoginHere"
+            android:id="@+id/tvSignUpLink"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text=" Login Here."
-            android:textColor="#B70000"
-            android:textSize="13sp"
+            android:text="Log in here."
             android:textStyle="bold"
-            android:linksClickable="true" />
-
-
+            android:textColor="#C30F0F"
+            android:textSize="14sp"/>
     </LinearLayout>
 
-
 </LinearLayout>
+
 

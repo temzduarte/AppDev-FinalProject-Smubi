@@ -62,5 +62,10 @@ class Register : AppCompatActivity() {
                 }
             }
         }
+
+        findViewById<android.widget.TextView>(R.id.tvSignUpLink)?.setOnClickListener {
+            startActivity(Intent(this, LoginActivity::class.java))
+            finish()
+        }
     }
 }

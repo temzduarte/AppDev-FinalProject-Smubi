@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/navigationCard"
+    android:layout_width="300dp"
+    android:layout_height="65dp"
+    android:layout_margin="16dp"
+    app:cardCornerRadius="32.5dp"
+    app:cardBackgroundColor="#40263D"
+    app:cardElevation="10dp"
+    tools:context=".NavigationBarActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:paddingHorizontal="10dp">
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <ImageButton
+                android:id="@+id/btnSearch"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_gravity="center"
+                android:background="@drawable/nav_button_selector"
+                android:contentDescription="Search"
+                android:padding="10dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/search_btn" />
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <ImageButton
+                android:id="@+id/btnHome"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_gravity="center"
+                android:background="@drawable/nav_button_selector"
+                android:contentDescription="Home"
+                android:padding="10dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/home_btn" />
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <ImageButton
+                android:id="@+id/btnProfile"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_gravity="center"
+                android:background="@drawable/nav_button_selector"
+                android:contentDescription="Profile"
+                android:padding="10dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/profile_btn" />
+
+        </FrameLayout>
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

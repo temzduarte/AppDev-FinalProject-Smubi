@@ -7,7 +7,7 @@ import androidx.appcompat.app.AppCompatActivity
 class DialogueActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_dialogue)
+        setContentView(R.layout.dialog_logout)
 
         val btnYes = findViewById<Button>(R.id.btnYes)
         val btnNo = findViewById<Button>(R.id.btnNo)

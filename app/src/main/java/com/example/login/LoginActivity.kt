@@ -20,7 +20,7 @@ class LoginActivity : AppCompatActivity() {
         val emailEdit = findViewById<EditText>(R.id.etLoginEmail)
         val passwordEdit = findViewById<EditText>(R.id.etLoginPassword)
 
-        findViewById<Button>(R.id.btnLogIn).setOnClickListener {
+        findViewById<Button>(R.id.btnLogin).setOnClickListener {
             val email = emailEdit.text.toString().trim()
             val pass = passwordEdit.text.toString()
 
@@ -43,6 +43,11 @@ class LoginActivity : AppCompatActivity() {
                         }
                 }
             }
+        }
+
+        findViewById<android.widget.TextView>(R.id.tvLoginHere)?.setOnClickListener {
+            startActivity(Intent(this, Register::class.java))
+            finish()
         }
     }
 }

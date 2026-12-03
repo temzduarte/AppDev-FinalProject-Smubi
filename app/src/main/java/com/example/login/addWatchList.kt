@@ -1,74 +1,91 @@
 package com.example.login
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
-import android.view.LayoutInflater
+import android.view.View
+import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
+import android.widget.FrameLayout
+import android.widget.ImageView
+import android.widget.Spinner
+import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 
 class addWatchList : AppCompatActivity() {
-    private val studentList = ArrayList<HashMap<String, String>>()
-    private lateinit var studentAdapter: StudentAdapter
+
+    private var selectedImageUri: Uri? = null
+    private lateinit var ivPosterPreview: ImageView
+    private lateinit var tvPlusIcon: TextView
+
+    private val pickImageLauncher = registerForActivityResult(
+        ActivityResultContracts.GetContent()
+    ) { uri: Uri? ->
+        if (uri != null) {
+            selectedImageUri = uri
+            ivPosterPreview.setImageURI(uri)
+            ivPosterPreview.visibility = View.VISIBLE
+            tvPlusIcon.visibility = View.GONE
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_add_watch_list)
 
-        val rvStudents = findViewById<RecyclerView>(R.id.rvStudents)
-        val btnAddStudent = findViewById<Button>(R.id.btnAddStudent)
+        val category = intent.getStringExtra("CATEGORY") ?: "Watched"
 
-        addStudentRecord("Ana Santos", "BSIT-1A")
-        addStudentRecord("Mark Reyes", "BSIT-1B")
-        addStudentRecord("John Cruz", "BSIT-1A")
-
-        rvStudents.layoutManager = LinearLayoutManager(this)
-        studentAdapter = StudentAdapter(studentList)
-        rvStudents.adapter = studentAdapter
-
-        btnAddStudent.setOnClickListener {
-            showAddStudentDialog()
+        val tvHeaderCategory = findViewById<TextView>(R.id.tvHeaderCategory)
+        tvHeaderCategory.text = "‹ $category"
+        tvHeaderCategory.setOnClickListener {
+            finish()
         }
-    }
 
-    private fun addStudentRecord(name: String, section: String) {
-        val student = HashMap<String, String>()
-        student["name"] = name
-        student["section"] = section
-        studentList.add(student)
-    }
+        val etMovieTitle = findViewById<EditText>(R.id.etMovieTitle)
+        val flImagePicker = findViewById<FrameLayout>(R.id.flImagePicker)
+        ivPosterPreview = findViewById(R.id.ivPosterPreview)
+        tvPlusIcon = findViewById(R.id.tvPlusIcon)
+        val spinnerGenre = findViewById<Spinner>(R.id.spinnerGenre)
+        val btnAddToList = findViewById<Button>(R.id.btnAddToList)
 
-    private fun showAddStudentDialog() {
-        val dialogView = LayoutInflater.from(this).inflate(R.layout.activity_watch_list_dialog, null)
+        // Setup Genre Spinner
+        val genres = arrayOf("Select Genre ▾", "Action", "Comedy", "Drama", "Horror", "Sci-Fi", "Animation", "Romance")
+        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, genres)
+        spinnerGenre.adapter = adapter
 
-        val etStudentName = dialogView.findViewById<EditText>(R.id.etStudentName)
-        val etStudentSection = dialogView.findViewById<EditText>(R.id.etStudentSection)
+        // Image picker click handler
+        flImagePicker.setOnClickListener {
+            pickImageLauncher.launch("image/*")
+        }
 
-        val dialog = AlertDialog.Builder(this)
-            .setView(dialogView)
-            .setPositiveButton("Add", null)
-            .setNegativeButton("Cancel", null)
-            .create()
-
-        dialog.setOnShowListener {
-            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
-                val name = etStudentName.text.toString().trim()
-                val section = etStudentSection.text.toString().trim()
-
-                if (name.isEmpty() || section.isEmpty()) {
-                    Toast.makeText(this, "Please enter the name and section.", Toast.LENGTH_SHORT).show()
-                } else {
-                    addStudentRecord(name, section)
-                    studentAdapter.notifyItemInserted(studentList.size - 1)
-                    dialog.dismiss()
-                }
+        // Add to List Click Handler
+        btnAddToList.setOnClickListener {
+            val title = etMovieTitle.text.toString().trim()
+            if (title.isEmpty()) {
+                etMovieTitle.error = "Please enter a title"
+                Toast.makeText(this, "Please enter a movie title", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
             }
-        }
 
-        dialog.show()
-        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+            val selectedGenre = spinnerGenre.selectedItem?.toString()
+            val genre = if (selectedGenre != null && selectedGenre != "Select Genre ▾") selectedGenre else null
+
+            val movieItem = MovieItem(
+                title = title,
+                category = category,
+                imageUri = selectedImageUri?.toString(),
+                genre = genre
+            )
+
+            val resultIntent = Intent().apply {
+                putExtra("NEW_MOVIE", movieItem)
+            }
+            setResult(RESULT_OK, resultIntent)
+            Toast.makeText(this, "Added to $category list!", Toast.LENGTH_SHORT).show()
+            finish()
+        }
     }
 }
