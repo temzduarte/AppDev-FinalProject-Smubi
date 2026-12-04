@@ -26,12 +26,12 @@
 
             <ImageButton
                 android:id="@+id/btnSearch"
-                android:layout_width="52dp"
-                android:layout_height="52dp"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
                 android:layout_gravity="center"
                 android:background="@drawable/nav_button_selector"
                 android:contentDescription="Search"
-                android:padding="10dp"
+                android:padding="6dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/search_btn" />
 
@@ -44,12 +44,12 @@
 
             <ImageButton
                 android:id="@+id/btnHome"
-                android:layout_width="52dp"
-                android:layout_height="52dp"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
                 android:layout_gravity="center"
                 android:background="@drawable/nav_button_selector"
                 android:contentDescription="Home"
-                android:padding="10dp"
+                android:padding="6dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/home_btn" />
 
@@ -62,12 +62,12 @@
 
             <ImageButton
                 android:id="@+id/btnProfile"
-                android:layout_width="52dp"
-                android:layout_height="52dp"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
                 android:layout_gravity="center"
                 android:background="@drawable/nav_button_selector"
                 android:contentDescription="Profile"
-                android:padding="10dp"
+                android:padding="6dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/profile_btn" />
 
