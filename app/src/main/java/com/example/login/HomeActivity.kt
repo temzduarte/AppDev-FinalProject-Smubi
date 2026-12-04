@@ -219,7 +219,8 @@ class HomeActivity : AppCompatActivity() {
             btnSearch.isSelected = true
             btnHome?.isSelected = false
             btnProfile?.isSelected = false
-            openAddMovieScreen("To Watch")
+            val intent = Intent(this, SearchActivity::class.java)
+            startActivity(intent)
         }
 
         btnHome?.setOnClickListener {
