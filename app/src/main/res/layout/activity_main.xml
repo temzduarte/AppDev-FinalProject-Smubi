@@ -43,10 +43,10 @@
         android:layout_width="212dp"
         android:layout_height="43dp"
         android:layout_marginTop="10dp"
-        android:background="@drawable/bg_button_dark_rounded"
+        android:background="@drawable/bg_button_rounded"
         android:text="Log in"
         android:textAllCaps="false"
-        android:textColor="@color/white"
+        android:textColor="@color/black"
         android:textSize="18sp"
         android:layout_gravity="center"/>
 
