@@ -80,7 +80,7 @@
                 android:paddingVertical="10dp">
 
                 <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/btnAddToWatch"
+                    android:id="@+id/btnToRateComment"
                     android:layout_width="120dp"
                     android:layout_height="150dp"
                     android:text="+"

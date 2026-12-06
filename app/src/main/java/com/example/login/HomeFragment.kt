@@ -59,10 +59,21 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         view.findViewById<Button>(R.id.btnAddToWatch)?.setOnClickListener {
             openAddMovieScreen("To Watch")
         }
+
+        view.findViewById<View>(R.id.btnToRateComment)?.setOnClickListener {
+            openRateCommentScreen("Watched")
+        }
     }
 
     private fun openAddMovieScreen(category: String) {
         val intent = Intent(requireContext(), addWatchList::class.java).apply {
+            putExtra("CATEGORY", category)
+        }
+        addMovieLauncher.launch(intent)
+    }
+
+    private fun openRateCommentScreen(category: String) {
+        val intent = Intent(requireContext(), RateCommentActivity::class.java).apply {
             putExtra("CATEGORY", category)
         }
         addMovieLauncher.launch(intent)
@@ -109,11 +120,11 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             }
         }
 
-        if (movie.category == "Watched") {
-            container.addView(imageView)
-        } else {
+        if (movie.category == "Watched" || movie.category == "To Watch") {
             val insertIndex = maxOf(0, container.childCount - 1)
             container.addView(imageView, insertIndex)
+        } else {
+            container.addView(imageView)
         }
     }
 
