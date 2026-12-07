@@ -26,12 +26,15 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".DialogueActivity"
+            android:name=".DialogueDeleteActivity"
             android:exported="false"
+            android:theme="@style/Theme.AppCompat.Light.Dialog"
             android:windowSoftInputMode="adjustResize" />
+
         <activity
-            android:name=".DialogLogutActivity"
+            android:name=".DialogueLogoutActivity"
             android:exported="false"
+            android:theme="@style/Theme.AppCompat.Light.Dialog"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".Register"
@@ -55,6 +58,10 @@
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".SearchActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ManageAccount"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>
