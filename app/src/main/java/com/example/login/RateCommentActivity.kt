@@ -26,8 +26,14 @@ class RateCommentActivity : AppCompatActivity() {
         ActivityResultContracts.GetContent()
     ) { uri: Uri? ->
         if (uri != null) {
-            selectedImageUri = uri
-            ivPosterPreview.setImageURI(uri)
+            val savedFileUri = saveUriToFile(this, uri)
+            if (savedFileUri != null) {
+                selectedImageUri = savedFileUri
+                ivPosterPreview.setImageURI(savedFileUri)
+            } else {
+                selectedImageUri = uri
+                ivPosterPreview.setImageURI(uri)
+            }
             ivPosterPreview.visibility = View.VISIBLE
             tvPlusIcon.visibility = View.GONE
         }

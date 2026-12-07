@@ -24,16 +24,14 @@ class ManageAccount : AppCompatActivity() {
 
     private val pickMedia = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri: Uri? ->
         if (uri != null) {
-            try {
-                contentResolver.takePersistableUriPermission(
-                    uri,
-                    Intent.FLAG_GRANT_READ_URI_PERMISSION
-                )
-            } catch (e: SecurityException) {
-                e.printStackTrace()
+            val savedFileUri = saveUriToFile(this, uri)
+            if (savedFileUri != null) {
+                selectedPhotoUri = savedFileUri
+                ivEditProfilePhoto.setImageURI(savedFileUri)
+            } else {
+                selectedPhotoUri = uri
+                ivEditProfilePhoto.setImageURI(uri)
             }
-            selectedPhotoUri = uri
-            ivEditProfilePhoto.setImageURI(uri)
         }
     }
 
