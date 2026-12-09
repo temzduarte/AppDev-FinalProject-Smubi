@@ -8,7 +8,7 @@
     android:paddingTop="20dp"
     android:paddingBottom="24dp">
 
-    <!-- Header Section -->
+
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -42,194 +42,435 @@
         android:layout_gravity="center"
         android:background="@drawable/header_shadow_divider" />
 
-    <!-- Appended UI Section for User Profile and Buttons -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_marginTop="20dp"
-        android:orientation="vertical">
 
-        <!-- User Profile Row -->
-        <RelativeLayout
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="130dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginBottom="32dp">
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:orientation="vertical">
 
-            <!-- Name and Username (Left) -->
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentStart="true"
-                android:layout_centerVertical="true"
-                android:layout_marginHorizontal="15dp"
-                android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/tvDisplayName"
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="130dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="32dp">
+
+
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Display Name"
-                    android:textColor="#000000"
-                    android:textSize="20sp"
-                    android:textStyle="bold" />
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginHorizontal="15dp"
+                    android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/tvEmail"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="email"
-                    android:textColor="#555555"
-                    android:textSize="16sp" />
-            </LinearLayout>
+                    <TextView
+                        android:id="@+id/tvDisplayName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Display Name"
+                        android:textColor="#000000"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
 
-            <!-- User Uploadable Profile Photo (Right) -->
-            <FrameLayout
-                android:id="@+id/uploadPhoto"
-                android:layout_width="120dp"
-                android:layout_height="120dp"
-                android:layout_alignParentEnd="true"
-                android:background="@drawable/bg_outline_profile"
-                android:clickable="true"
-                android:focusable="true"
-                android:layout_marginRight="20dp"
-                >
+                    <TextView
+                        android:id="@+id/tvEmail"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="email"
+                        android:textColor="#555555"
+                        android:textSize="16sp" />
+                </LinearLayout>
 
-                <ImageView
-                    android:id="@+id/ivUserProfile"
+
+                <FrameLayout
+                    android:id="@+id/uploadPhoto"
                     android:layout_width="120dp"
                     android:layout_height="120dp"
-                    android:contentDescription="Profile Picture"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/default_icon" />
-            </FrameLayout>
+                    android:layout_alignParentEnd="true"
+                    android:background="@drawable/bg_outline_profile"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:layout_marginRight="20dp"
+                    >
 
-        </RelativeLayout>
+                    <ImageView
+                        android:id="@+id/ivUserProfile"
+                        android:layout_width="120dp"
+                        android:layout_height="120dp"
+                        android:contentDescription="Profile Picture"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/default_icon" />
+                </FrameLayout>
 
-        <!-- Navigation Buttons -->
-        <!-- Button 1: Manage Account -->
-        <LinearLayout
-            android:id="@+id/btnManageAccount"
-            android:layout_width="341dp"
-            android:layout_height="56dp"
-            android:layout_gravity="center"
-            android:layout_marginTop="40dp"
-            android:layout_marginBottom="36dp"
-            android:background="@drawable/bg_button_outline"
-            android:clickable="true"
-            android:elevation="4dp"
-            android:focusable="true"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingHorizontal="16dp"
-            android:translationZ="2dp">
+            </RelativeLayout>
 
-            <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@drawable/ic_edit" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:text="Manage Account"
-                android:textColor="#000000"
-                android:textSize="18sp"
-                android:textStyle="normal" />
+
+            <TextView android:id="@+id/tvMovieSummary" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="Loading movie summary…" android:textSize="14sp" android:textColor="#982C2C" android:padding="12dp" android:background="#F9F6ED" />
+            <LinearLayout
+                android:id="@+id/btnManageAccount"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_gravity="center"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_button_outline"
+                android:clickable="true"
+                android:elevation="4dp"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp"
+                android:translationZ="2dp">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_edit" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:text="Manage Account"
+                    android:textColor="#000000"
+                    android:textSize="18sp"
+                    android:textStyle="normal" />
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:id="@+id/btnSeeAnalytics"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_gravity="center"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_button_outline"
+                android:clickable="true"
+                android:elevation="4dp"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp"
+                android:translationZ="2dp">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_analytics" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:text="See Analytics"
+                    android:textColor="#000000"
+                    android:textSize="18sp" />
+            </LinearLayout>
+
+
+
+
+
+            <LinearLayout
+                android:id="@+id/btnLogout"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_gravity="center"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_button_outline"
+                android:clickable="true"
+                android:elevation="4dp"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp"
+                android:translationZ="2dp">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_logout" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:text="Log out"
+                    android:textColor="#000000"
+                    android:textSize="18sp" />
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#CFC9B8" android:layout_marginVertical="16dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Account deletion" android:textSize="13sp" android:textColor="#982C2C" android:layout_marginBottom="8dp" />
+            <LinearLayout
+                android:id="@+id/btnDeleteAccount"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_gravity="center"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_button_outline"
+                android:clickable="true"
+                android:elevation="4dp"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp"
+                android:translationZ="2dp">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_delete" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:text="Delete Account"
+                    android:textColor="#982C2C"
+                    android:textSize="18sp" />
+            </LinearLayout>
+
         </LinearLayout>
 
-        <!-- Button 2: See Analytics -->
-        <LinearLayout
-            android:id="@+id/btnSeeAnalytics"
-            android:layout_width="341dp"
-            android:layout_height="56dp"
-            android:layout_gravity="center"
-            android:layout_marginBottom="36dp"
-            android:background="@drawable/bg_button_outline"
-            android:clickable="true"
-            android:elevation="4dp"
-            android:focusable="true"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingHorizontal="16dp"
-            android:translationZ="2dp">
-
-            <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@drawable/ic_analytics" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:text="See Analytics"
-                android:textColor="#000000"
-                android:textSize="18sp" />
-        </LinearLayout>
-
-        <!-- Button 3: Delete Account -->
-        <LinearLayout
-            android:id="@+id/btnDeleteAccount"
-            android:layout_width="341dp"
-            android:layout_height="56dp"
-            android:layout_gravity="center"
-            android:layout_marginBottom="36dp"
-            android:background="@drawable/bg_button_outline"
-            android:clickable="true"
-            android:elevation="4dp"
-            android:focusable="true"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingHorizontal="16dp"
-            android:translationZ="2dp">
-
-            <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@drawable/ic_delete" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:text="Delete Account"
-                android:textColor="#000000"
-                android:textSize="18sp" />
-        </LinearLayout>
-
-        <!-- Button 4: Log out -->
-        <LinearLayout
-            android:id="@+id/btnLogout"
-            android:layout_width="341dp"
-            android:layout_height="56dp"
-            android:layout_gravity="center"
-            android:layout_marginBottom="16dp"
-            android:background="@drawable/bg_button_outline"
-            android:clickable="true"
-            android:elevation="4dp"
-            android:focusable="true"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingHorizontal="16dp"
-            android:translationZ="2dp">
-
-            <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@drawable/ic_logout" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:text="Log out"
-                android:textColor="#000000"
-                android:textSize="18sp" />
-        </LinearLayout>
-
-    </LinearLayout>
-
+    </ScrollView>
 </LinearLayout>
+
+<!--<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"-->
+<!--    android:layout_width="match_parent"-->
+<!--    android:layout_height="match_parent"-->
+<!--    android:background="#EEEBDD"-->
+<!--    android:orientation="vertical"-->
+<!--    android:paddingHorizontal="24dp"-->
+<!--    android:paddingTop="20dp"-->
+<!--    android:paddingBottom="24dp">-->
+
+<!--    &lt;!&ndash; Header Section &ndash;&gt;-->
+<!--    <RelativeLayout-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_marginBottom="10dp">-->
+
+<!--        <TextView-->
+<!--            android:id="@+id/tvWelcome"-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_alignBottom="@id/ivLogo"-->
+<!--            android:layout_alignParentStart="true"-->
+<!--            android:layout_marginBottom="5dp"-->
+<!--            android:text="Hello!"-->
+<!--            android:textColor="#000000"-->
+<!--            android:textSize="26sp"-->
+<!--            android:textStyle="bold" />-->
+
+<!--        <ImageView-->
+<!--            android:id="@+id/ivLogo"-->
+<!--            android:layout_width="180dp"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_alignParentEnd="true"-->
+<!--            android:adjustViewBounds="true"-->
+<!--            android:scaleType="fitEnd"-->
+<!--            android:src="@drawable/smubi_logo_main" />-->
+<!--    </RelativeLayout>-->
+
+<!--    <View-->
+<!--        android:layout_width="400dp"-->
+<!--        android:layout_height="6dp"-->
+<!--        android:layout_gravity="center"-->
+<!--        android:background="@drawable/header_shadow_divider" />-->
+
+<!--    &lt;!&ndash; Appended UI Section for User Profile and Buttons &ndash;&gt;-->
+<!--    <LinearLayout-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="match_parent"-->
+<!--        android:layout_marginTop="20dp"-->
+<!--        android:orientation="vertical">-->
+
+<!--        &lt;!&ndash; User Profile Row &ndash;&gt;-->
+<!--        <RelativeLayout-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="130dp"-->
+<!--            android:layout_marginTop="10dp"-->
+<!--            android:layout_marginBottom="32dp">-->
+
+<!--            &lt;!&ndash; Name and Username (Left) &ndash;&gt;-->
+<!--            <LinearLayout-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_alignParentStart="true"-->
+<!--                android:layout_centerVertical="true"-->
+<!--                android:layout_marginHorizontal="15dp"-->
+<!--                android:orientation="vertical">-->
+
+<!--                <TextView-->
+<!--                    android:id="@+id/tvDisplayName"-->
+<!--                    android:layout_width="wrap_content"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:text="Display Name"-->
+<!--                    android:textColor="#000000"-->
+<!--                    android:textSize="20sp"-->
+<!--                    android:textStyle="bold" />-->
+
+<!--                <TextView-->
+<!--                    android:id="@+id/tvEmail"-->
+<!--                    android:layout_width="wrap_content"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:layout_marginTop="4dp"-->
+<!--                    android:text="email"-->
+<!--                    android:textColor="#555555"-->
+<!--                    android:textSize="16sp" />-->
+<!--            </LinearLayout>-->
+
+<!--            &lt;!&ndash; User Uploadable Profile Photo (Right) &ndash;&gt;-->
+<!--            <FrameLayout-->
+<!--                android:id="@+id/uploadPhoto"-->
+<!--                android:layout_width="120dp"-->
+<!--                android:layout_height="120dp"-->
+<!--                android:layout_alignParentEnd="true"-->
+<!--                android:background="@drawable/bg_outline_profile"-->
+<!--                android:clickable="true"-->
+<!--                android:focusable="true"-->
+<!--                android:layout_marginRight="20dp"-->
+<!--                >-->
+
+<!--                <ImageView-->
+<!--                    android:id="@+id/ivUserProfile"-->
+<!--                    android:layout_width="120dp"-->
+<!--                    android:layout_height="120dp"-->
+<!--                    android:contentDescription="Profile Picture"-->
+<!--                    android:scaleType="centerCrop"-->
+<!--                    android:src="@drawable/default_icon" />-->
+<!--            </FrameLayout>-->
+
+<!--        </RelativeLayout>-->
+
+<!--        &lt;!&ndash; Navigation Buttons &ndash;&gt;-->
+<!--        &lt;!&ndash; Button 1: Manage Account &ndash;&gt;-->
+<!--        <LinearLayout-->
+<!--            android:id="@+id/btnManageAccount"-->
+<!--            android:layout_width="341dp"-->
+<!--            android:layout_height="56dp"-->
+<!--            android:layout_gravity="center"-->
+<!--            android:layout_marginTop="40dp"-->
+<!--            android:layout_marginBottom="36dp"-->
+<!--            android:background="@drawable/bg_button_outline"-->
+<!--            android:clickable="true"-->
+<!--            android:elevation="4dp"-->
+<!--            android:focusable="true"-->
+<!--            android:gravity="center_vertical"-->
+<!--            android:orientation="horizontal"-->
+<!--            android:paddingHorizontal="16dp"-->
+<!--            android:translationZ="2dp">-->
+
+<!--            <ImageView-->
+<!--                android:layout_width="24dp"-->
+<!--                android:layout_height="24dp"-->
+<!--                android:src="@drawable/ic_edit" />-->
+
+<!--            <TextView-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_marginStart="16dp"-->
+<!--                android:text="Manage Account"-->
+<!--                android:textColor="#000000"-->
+<!--                android:textSize="18sp"-->
+<!--                android:textStyle="normal" />-->
+<!--        </LinearLayout>-->
+
+<!--        &lt;!&ndash; Button 2: See Analytics &ndash;&gt;-->
+<!--        <LinearLayout-->
+<!--            android:id="@+id/btnSeeAnalytics"-->
+<!--            android:layout_width="341dp"-->
+<!--            android:layout_height="56dp"-->
+<!--            android:layout_gravity="center"-->
+<!--            android:layout_marginBottom="36dp"-->
+<!--            android:background="@drawable/bg_button_outline"-->
+<!--            android:clickable="true"-->
+<!--            android:elevation="4dp"-->
+<!--            android:focusable="true"-->
+<!--            android:gravity="center_vertical"-->
+<!--            android:orientation="horizontal"-->
+<!--            android:paddingHorizontal="16dp"-->
+<!--            android:translationZ="2dp">-->
+
+<!--            <ImageView-->
+<!--                android:layout_width="24dp"-->
+<!--                android:layout_height="24dp"-->
+<!--                android:src="@drawable/ic_analytics" />-->
+
+<!--            <TextView-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_marginStart="16dp"-->
+<!--                android:text="See Analytics"-->
+<!--                android:textColor="#000000"-->
+<!--                android:textSize="18sp" />-->
+<!--        </LinearLayout>-->
+
+<!--        &lt;!&ndash; Button 3: Delete Account &ndash;&gt;-->
+<!--        <LinearLayout-->
+<!--            android:id="@+id/btnDeleteAccount"-->
+<!--            android:layout_width="341dp"-->
+<!--            android:layout_height="56dp"-->
+<!--            android:layout_gravity="center"-->
+<!--            android:layout_marginBottom="36dp"-->
+<!--            android:background="@drawable/bg_button_outline"-->
+<!--            android:clickable="true"-->
+<!--            android:elevation="4dp"-->
+<!--            android:focusable="true"-->
+<!--            android:gravity="center_vertical"-->
+<!--            android:orientation="horizontal"-->
+<!--            android:paddingHorizontal="16dp"-->
+<!--            android:translationZ="2dp">-->
+
+<!--            <ImageView-->
+<!--                android:layout_width="24dp"-->
+<!--                android:layout_height="24dp"-->
+<!--                android:src="@drawable/ic_delete" />-->
+
+<!--            <TextView-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_marginStart="16dp"-->
+<!--                android:text="Delete Account"-->
+<!--                android:textColor="#000000"-->
+<!--                android:textSize="18sp" />-->
+<!--        </LinearLayout>-->
+
+<!--        &lt;!&ndash; Button 4: Log out &ndash;&gt;-->
+<!--        <LinearLayout-->
+<!--            android:id="@+id/btnLogout"-->
+<!--            android:layout_width="341dp"-->
+<!--            android:layout_height="56dp"-->
+<!--            android:layout_gravity="center"-->
+<!--            android:layout_marginBottom="16dp"-->
+<!--            android:background="@drawable/bg_button_outline"-->
+<!--            android:clickable="true"-->
+<!--            android:elevation="4dp"-->
+<!--            android:focusable="true"-->
+<!--            android:gravity="center_vertical"-->
+<!--            android:orientation="horizontal"-->
+<!--            android:paddingHorizontal="16dp"-->
+<!--            android:translationZ="2dp">-->
+
+<!--            <ImageView-->
+<!--                android:layout_width="24dp"-->
+<!--                android:layout_height="24dp"-->
+<!--                android:src="@drawable/ic_logout" />-->
+
+<!--            <TextView-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_marginStart="16dp"-->
+<!--                android:text="Log out"-->
+<!--                android:textColor="#000000"-->
+<!--                android:textSize="18sp" />-->
+<!--        </LinearLayout>-->
+
+<!--    </LinearLayout>-->
+
+<!--</LinearLayout>-->

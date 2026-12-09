@@ -1,64 +1,73 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:gravity="center"
-    android:padding="21dp"
-    android:background="@color/white">
+    android:gravity="center_horizontal"
+    android:padding="24dp"
+    android:background="@drawable/bg_dialog_rounded">
 
     <TextView
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
-        android:text="Confirm Delete Account"
-        android:textSize="22sp"
+        android:gravity="center"
+        android:text="Delete account?"
+        android:textColor="#333333"
+        android:textSize="20sp"
         android:textStyle="bold" />
-
 
     <ImageView
         android:id="@+id/imageView5"
-        android:layout_width="337dp"
-        android:layout_height="58dp"
+        android:layout_width="match_parent"
+        android:layout_height="88dp"
+        android:layout_marginTop="12dp"
+        android:scaleType="fitCenter"
+        android:contentDescription="@null"
         app:srcCompat="@drawable/deleteacc" />
 
     <TextView
+        android:id="@+id/tvAccountDialogMessage"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="14dp"
+        android:layout_marginTop="12dp"
         android:layout_marginBottom="24dp"
         android:gravity="center"
-        android:text="Are you sure you want to delete your account?"
-        android:textSize="16sp" />
+        android:text="Are you sure you want to permanently delete your account and all saved movies? This cannot be undone."
+        android:textColor="#555555"
+        android:textSize="15sp" />
+
     <LinearLayout
-        style="?android:attr/buttonBarStyle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:gravity="center"
-        android:layout_gravity="center">
+        android:gravity="center">
 
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnNo"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginRight="5dp"
+            android:layout_height="48dp"
             android:layout_weight="1"
-            android:text="NO"
-            android:textColor="@color/black"
-            android:backgroundTint="#FFEB3B"/>
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/bg_button_outline"
+            app:backgroundTint="@null"
+            android:text="Cancel"
+            android:textAllCaps="false"
+            android:textColor="#982C2C"
+            android:textSize="15sp" />
 
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnYes"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginRight="5dp"
+            android:layout_height="48dp"
             android:layout_weight="1"
-            android:text="YES"
-            android:textColor="@color/black"
-            android:backgroundTint="#FFEB3B"/>
+            android:background="@drawable/bg_button_red_rounded"
+            app:backgroundTint="@null"
+            android:text="Delete account"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:textStyle="bold" />
     </LinearLayout>
-
 </LinearLayout>

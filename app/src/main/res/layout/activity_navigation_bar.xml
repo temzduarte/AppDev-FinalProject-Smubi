@@ -19,59 +19,47 @@
         android:gravity="center"
         android:paddingHorizontal="10dp">
 
-        <FrameLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1">
-
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
             <ImageButton
                 android:id="@+id/btnSearch"
-                android:layout_width="56dp"
-                android:layout_height="56dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:layout_gravity="center"
                 android:background="@drawable/nav_button_selector"
                 android:contentDescription="Search"
                 android:padding="6dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/search_btn" />
+            <TextView android:id="@+id/navLabelSearch" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="Search" android:textSize="11sp" android:textColor="#FFFFFF" android:includeFontPadding="false" android:importantForAccessibility="no" />
+        </LinearLayout>
 
-        </FrameLayout>
-
-        <FrameLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1">
-
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
             <ImageButton
                 android:id="@+id/btnHome"
-                android:layout_width="56dp"
-                android:layout_height="56dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:layout_gravity="center"
                 android:background="@drawable/nav_button_selector"
                 android:contentDescription="Home"
                 android:padding="6dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/home_btn" />
+            <TextView android:id="@+id/navLabelHome" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="Home" android:textSize="11sp" android:textColor="#FFFFFF" android:includeFontPadding="false" android:importantForAccessibility="no" />
+        </LinearLayout>
 
-        </FrameLayout>
-
-        <FrameLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1">
-
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
             <ImageButton
                 android:id="@+id/btnProfile"
-                android:layout_width="56dp"
-                android:layout_height="56dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:layout_gravity="center"
                 android:background="@drawable/nav_button_selector"
                 android:contentDescription="Profile"
                 android:padding="6dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/profile_btn" />
-
-        </FrameLayout>
+            <TextView android:id="@+id/navLabelProfile" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="Profile" android:textSize="11sp" android:textColor="#FFFFFF" android:includeFontPadding="false" android:importantForAccessibility="no" />
+        </LinearLayout>
 
     </LinearLayout>
 
