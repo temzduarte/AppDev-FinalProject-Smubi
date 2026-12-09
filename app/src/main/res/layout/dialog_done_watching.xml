@@ -1,4 +1,135 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"-->
+<!--    xmlns:app="http://schemas.android.com/apk/res-auto"-->
+<!--    android:layout_width="match_parent"-->
+<!--    android:layout_height="wrap_content"-->
+<!--    android:layout_margin="16dp"-->
+<!--    app:cardBackgroundColor="#EEEBDD"-->
+<!--    app:cardCornerRadius="24dp"-->
+<!--    app:cardElevation="12dp"-->
+<!--    app:cardUseCompatPadding="true"-->
+<!--    app:strokeColor="#D5D0BE"-->
+<!--    app:strokeWidth="1.5dp">-->
+
+<!--    <LinearLayout-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:orientation="vertical"-->
+<!--        android:padding="24dp"-->
+<!--        android:gravity="center_horizontal">-->
+
+<!--        <TextView-->
+<!--            android:id="@+id/tvDialogMovieTitle"-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:text="Movie Title"-->
+<!--            android:textSize="22sp"-->
+<!--            android:textStyle="bold"-->
+<!--            android:textColor="#333333"-->
+<!--            android:gravity="center"-->
+<!--            android:layout_marginBottom="12dp" />-->
+
+<!--        <com.google.android.material.imageview.ShapeableImageView-->
+<!--            android:id="@+id/ivDialogPoster"-->
+<!--            android:layout_width="120dp"-->
+<!--            android:layout_height="150dp"-->
+<!--            android:scaleType="centerCrop"-->
+<!--            android:src="@drawable/doomsday"-->
+<!--            app:shapeAppearanceOverlay="@style/RoundedImage"-->
+<!--            android:layout_marginBottom="16dp" />-->
+
+<!--        &lt;!&ndash; Step 1: "Done Watching" Button &ndash;&gt;-->
+<!--        <LinearLayout-->
+<!--            android:id="@+id/llStepDoneWatching"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:orientation="vertical"-->
+<!--            android:gravity="center_horizontal">-->
+
+<!--            <TextView-->
+<!--                android:id="@+id/tvDialogGenre"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:text="Genre: Drama"-->
+<!--                android:textSize="16sp"-->
+<!--                android:textColor="#666666"-->
+<!--                android:layout_marginBottom="20dp" />-->
+
+<!--            <androidx.appcompat.widget.AppCompatButton-->
+<!--                android:id="@+id/btnDoneWatching"-->
+<!--                android:layout_width="200dp"-->
+<!--                android:layout_height="45dp"-->
+<!--                android:background="@drawable/bg_button_red_rounded"-->
+<!--                android:text="Done Watching"-->
+<!--                android:textAllCaps="false"-->
+<!--                android:textColor="@color/white"-->
+<!--                android:textSize="18sp"-->
+<!--                android:textStyle="bold"-->
+<!--                android:elevation="4dp"-->
+<!--                android:layout_marginBottom="10dp"/>-->
+
+<!--        </LinearLayout>-->
+
+<!--        &lt;!&ndash; Step 2: Rating & Commenting &ndash;&gt;-->
+<!--        <LinearLayout-->
+<!--            android:id="@+id/llStepRatingComment"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:orientation="vertical"-->
+<!--            android:gravity="center_horizontal"-->
+<!--            android:visibility="gone">-->
+
+<!--            <TextView-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:text="Rate this movie:"-->
+<!--                android:textSize="16sp"-->
+<!--                android:textStyle="bold"-->
+<!--                android:textColor="#333333"-->
+<!--                android:layout_marginBottom="8dp" />-->
+
+<!--            <RatingBar-->
+<!--                android:id="@+id/dialogRatingBar"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:numStars="5"-->
+<!--                android:rating="5"-->
+<!--                android:stepSize="1.0"-->
+<!--                android:progressTint="#FFC107"-->
+<!--                android:progressBackgroundTint="#CCCCCC"-->
+<!--                android:layout_marginBottom="16dp" />-->
+
+<!--            <EditText-->
+<!--                android:id="@+id/etDialogComments"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:hint="Type your comments here..."-->
+<!--                android:background="@drawable/input_rounded"-->
+<!--                android:padding="12dp"-->
+<!--                android:textColor="@color/black"-->
+<!--                android:textColorHint="#888888"-->
+<!--                android:textSize="15sp"-->
+<!--                android:layout_marginBottom="20dp" />-->
+
+<!--            <androidx.appcompat.widget.AppCompatButton-->
+<!--                android:id="@+id/btnSaveToRecentlyWatched"-->
+<!--                android:layout_width="200dp"-->
+<!--                android:layout_height="45dp"-->
+<!--                android:background="@drawable/bg_button_red_rounded"-->
+<!--                android:text="Save"-->
+<!--                android:textAllCaps="false"-->
+<!--                android:textColor="@color/white"-->
+<!--                android:textSize="18sp"-->
+<!--                android:textStyle="bold"-->
+<!--                android:elevation="4dp"-->
+<!--                android:layout_marginBottom="10dp"/>-->
+
+<!--        </LinearLayout>-->
+
+<!--    </LinearLayout>-->
+
+<!--</com.google.android.material.card.MaterialCardView>-->
+
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -34,7 +165,7 @@
             android:layout_width="120dp"
             android:layout_height="150dp"
             android:scaleType="centerCrop"
-            android:src="@drawable/doomsday"
+            android:src="@drawable/smubi_defaultposter"
             app:shapeAppearanceOverlay="@style/RoundedImage"
             android:layout_marginBottom="16dp" />
 
@@ -124,6 +255,18 @@
                 android:elevation="4dp"
                 android:layout_marginBottom="10dp"/>
 
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="12dp">
+            <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/btnRemoveToWatch"
+                android:layout_width="48dp" android:layout_height="48dp" android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_circle_movie_action" android:src="@drawable/ic_remove_movie"
+                android:contentDescription="Remove from library" android:padding="12dp" android:scaleType="fitCenter" />
+            <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnToWatchClose"
+                android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp"
+                android:background="@drawable/bg_button_red_rounded" android:text="Close"
+                android:textAllCaps="false" android:textColor="@color/white" android:textSize="18sp" android:textStyle="bold" />
         </LinearLayout>
 
     </LinearLayout>
