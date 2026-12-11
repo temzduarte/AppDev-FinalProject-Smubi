@@ -17,6 +17,7 @@ class Register : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_register)
 
+        // Initialize Firebase Auth and Firestore.
         auth = FirebaseAuth.getInstance()
         db = FirebaseFirestore.getInstance()
         val emailEdit = findViewById<EditText>(R.id.etRegisterEmail)
@@ -24,12 +25,14 @@ class Register : AppCompatActivity() {
         val passwordEdit = findViewById<EditText>(R.id.etRegisterPassword)
         val confirmEdit = findViewById<EditText>(R.id.etConfirmPassword)
 
+        // Kunin lahat ng registration inputs.
         findViewById<Button>(R.id.btnRegister).setOnClickListener {
             val email = emailEdit.text.toString().trim()
             val name = displayNameEdit.text.toString().trim()
             val pass = passwordEdit.text.toString()
             val check = confirmEdit.text.toString()
 
+            // Check kung complete at valid yung password fields.
             when {
                 email.isEmpty() || name.isEmpty() || pass.isEmpty() || check.isEmpty() ->
                     Toast.makeText(this, "Fill in all fields", Toast.LENGTH_SHORT).show()
@@ -38,18 +41,21 @@ class Register : AppCompatActivity() {
                 pass.length < 8 ->
                     passwordEdit.error = "Use at least 8 characters"
                 else -> {
+                    // Create the account sa Firebase Auth.
                     auth.createUserWithEmailAndPassword(email, pass)
                         .addOnCompleteListener(this) { task ->
 
                             if (task.isSuccessful) {
                                 val user = auth.currentUser
 
+                                // Set yung display name ng new user.
                                 val profileUpdates = UserProfileChangeRequest.Builder()
                                     .setDisplayName(name)
                                     .build()
 
                                 user?.updateProfile(profileUpdates)?.addOnCompleteListener { profileTask ->
                                     if (profileTask.isSuccessful) {
+                                        // Prepare profile data; password stays in Auth.
                                         val userData = hashMapOf(
                                             "uid" to user.uid,
                                             "displayName" to name,
@@ -57,11 +63,13 @@ class Register : AppCompatActivity() {
                                             "createdAt" to FieldValue.serverTimestamp()
                                         )
 
+                                        // Save profile using the generated UID.
                                         db.collection("users")
                                             .document(user.uid)
                                             .set(userData)
                                             .addOnSuccessListener {
                                                 Toast.makeText(this, "Registered successfully!", Toast.LENGTH_SHORT).show()
+                                                // Punta sa Login after successful registration.
                                                 val intent = Intent(this, LoginActivity::class.java)
                                                 intent.putExtra("DISPLAY_NAME", name)
                                                 startActivity(intent)
@@ -82,6 +90,7 @@ class Register : AppCompatActivity() {
             }
         }
 
+        // Link pabalik sa Login screen.
         findViewById<android.widget.TextView>(R.id.tvSignUpLink)?.setOnClickListener {
             startActivity(Intent(this, LoginActivity::class.java))
             finish()
