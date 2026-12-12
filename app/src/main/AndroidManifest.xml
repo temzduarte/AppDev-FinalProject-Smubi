@@ -25,17 +25,7 @@
             android:name=".LoginActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".DialogueDeleteActivity"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.Light.Dialog"
-            android:windowSoftInputMode="adjustResize" />
 
-        <activity
-            android:name=".DialogueLogoutActivity"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.Light.Dialog"
-            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".Register"
             android:exported="false"
@@ -45,19 +35,11 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".NavigationBarActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
             android:name=".addWatchList"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".RateCommentActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".SearchActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity

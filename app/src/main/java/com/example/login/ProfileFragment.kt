@@ -8,7 +8,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
-import android.text.InputType
 import com.google.firebase.auth.EmailAuthProvider
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.firestore.FirebaseFirestore
@@ -154,31 +153,31 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         val user = auth.currentUser ?: return
         val email = user.email ?: return
         val ctx = requireContext()
-        val input = EditText(ctx).apply {
-            hint = "Enter your password"
-            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
-        }
-        val frame = android.widget.FrameLayout(ctx).apply {
-            val pad = (24 * resources.displayMetrics.density).toInt()
-            setPadding(pad, 0, pad, 0)
-            addView(input)
-        }
+
+        // Same design as the Delete Account dialog.
+        val dialogView = LayoutInflater.from(ctx)
+            .inflate(R.layout.dialog_confirm_delete_password, null)
+        val input = dialogView.findViewById<EditText>(R.id.etDeletePassword)
+        val cancel = dialogView.findViewById<Button>(R.id.btnNo)
+        val confirm = dialogView.findViewById<Button>(R.id.btnYes)
+
         val verify = AlertDialog.Builder(ctx)
-            .setTitle("Confirm password")
-            .setMessage("This permanently deletes your account and saved movies.")
-            .setView(frame)
-            .setNegativeButton("Cancel", null)
-            .setPositiveButton("Delete account", null)
+            .setView(dialogView)
             .create()
-        verify.show()
-        verify.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+        verify.setCanceledOnTouchOutside(false)
+
+        cancel.setOnClickListener { verify.dismiss() }
+        confirm.setOnClickListener {
             val password = input.text.toString()
             if (password.isEmpty()) {
                 input.error = "Enter your password"
+                input.requestFocus()
                 return@setOnClickListener
             }
-            verify.getButton(AlertDialog.BUTTON_POSITIVE).isEnabled = false
-            verify.getButton(AlertDialog.BUTTON_NEGATIVE).isEnabled = false
+            input.error = null
+            confirm.isEnabled = false
+            cancel.isEnabled = false
+            input.isEnabled = false
             verify.setCancelable(false)
             // Reauthenticate muna para ma-verify yung user.
             user.reauthenticate(EmailAuthProvider.getCredential(email, password))
@@ -188,12 +187,17 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
                     deleteAccountData(user)
                 }
                 .addOnFailureListener { e ->
-                    verify.getButton(AlertDialog.BUTTON_POSITIVE).isEnabled = true
-                    verify.getButton(AlertDialog.BUTTON_NEGATIVE).isEnabled = true
+                    confirm.isEnabled = true
+                    cancel.isEnabled = true
+                    input.isEnabled = true
                     verify.setCancelable(true)
+                    input.requestFocus()
                     input.error = "Verification failed: ${e.message}"
                 }
         }
+        verify.show()
+        verify.window?.setBackgroundDrawableResource(android.R.color.transparent)
+        verify.window?.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
     }
 
     // Delete movie records and profile bago yung Auth account.
